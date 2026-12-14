@@ -1,0 +1,26 @@
+name: Build FaceIDLegacy
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Build Cydia package
+        run: make package
+
+      - name: Save package
+        uses: actions/upload-artifact@v4
+        with:
+          name: FaceIDLegacy-deb
+          path: packages/*.deb
