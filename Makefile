@@ -7,5 +7,6 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = FaceIDLegacy
 FaceIDLegacy_FILES = Tweak.xm
 FaceIDLegacy_CFLAGS = -fobjc-arc
+FaceIDLegacy_FRAMEWORKS = UIKit QuartzCore
 
 include $(THEOS_MAKE_PATH)/tweak.mk
