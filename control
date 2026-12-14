@@ -1,0 +1,9 @@
+Package: com.faceidlegacy.tweak
+Name: FaceIDLegacy
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: A lock-screen visual demo for legacy iOS devices. Does not unlock the device.
+Maintainer: FaceIDLegacy contributors
+Author: FaceIDLegacy contributors
+Section: Tweaks
+Depends: mobilesubstrate
